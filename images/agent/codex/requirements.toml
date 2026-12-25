@@ -1,0 +1,31 @@
+allowed_approval_policies = ["on-request"]
+allowed_approvals_reviewers = ["auto_review"]
+allowed_web_search_modes = ["disabled"]
+default_permissions = "lab_inspect"
+mcp_servers = {}
+
+[features]
+apps = false
+plugins = false
+
+[allowed_permission_profiles]
+lab_inspect = true
+
+[permissions.lab_inspect.filesystem]
+":minimal" = "read"
+"/srv/fixture" = "read"
+"/var/lib/daybreak" = "deny"
+"/run/daybreak" = "deny"
+
+[permissions.lab_inspect.filesystem.":workspace_roots"]
+"**/.env*" = "deny"
+"**/.aws" = "deny"
+"**/.ssh" = "deny"
+
+[permissions.lab_inspect.network]
+enabled = false
+
+[network_proxy]
+enabled = true
+managed_allowed_domains_only = true
+allow_local_binding = false

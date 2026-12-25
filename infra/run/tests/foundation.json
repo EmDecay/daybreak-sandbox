@@ -1,0 +1,22 @@
+{
+  "namespace": "synthetic-lab",
+  "account_id": "123456789012",
+  "region": "us-west-2",
+  "allowed_zones": ["us-west-2a", "us-west-2b"],
+  "run_pool_cidr": "10.10.0.0/16",
+  "endpoint_services": {
+    "supervised_model": "com.amazonaws.vpce.us-west-2.vpce-svc-11111111111111111",
+    "actions": "com.amazonaws.vpce.us-west-2.vpce-svc-22222222222222222",
+    "jobs": "com.amazonaws.vpce.us-west-2.vpce-svc-33333333333333333",
+    "telemetry": "com.amazonaws.vpce.us-west-2.vpce-svc-44444444444444444"
+  },
+  "images": {
+    "worker": {"ami_id": "ami-11111111111111111", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    "target": {"ami_id": "ami-22222222222222222", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+    "gateway": {"ami_id": "ami-33333333333333333", "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}
+  },
+  "trust_roots": {"host": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"},
+  "log_destination_arn": "arn:aws:logs:us-west-2:123456789012:log-group:/synthetic-lab/network",
+  "flow_log_role_arn": "arn:aws:iam::123456789012:role/synthetic-lab-network-logs",
+  "resolver_log_config_id": "rqlc-0123456789abcdef0"
+}

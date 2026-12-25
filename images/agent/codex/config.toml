@@ -1,0 +1,7 @@
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+default_permissions = "lab_inspect"
+web_search = "disabled"
+
+[features]
+network_proxy = true
