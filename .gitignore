@@ -11,6 +11,26 @@
 *.p12
 *.pfx
 
+# Private adoption inputs and per-installation sign-off
+organization.json
+organization.*.json
+!policies/organization.example.json
+checklist.md
+*.tfvars.json.*
+!docs/examples/*.tfvars.json.example
+
+# Local run ledgers and SQLite journals
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+
+# Local maintainer records. Tracked design references remain available.
+/plans/journals/
+/plans/reports/
+
 # OpenTofu and Terraform (keep .terraform.lock.hcl under version control)
 .terraform/
 *.tfstate
@@ -39,3 +59,7 @@ crash.*.log
 /coverage/
 /build/
 /dist/
+
+# Local policy test environment
+.venv/
+__pycache__/
