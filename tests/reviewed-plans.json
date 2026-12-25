@@ -1,0 +1,11 @@
+{
+  "bootstrap/tests/bootstrap.tftest.hcl": "f0bee2d8fd7677dccbb9f6e9ba1898e4d1bfb20cf25107b528db83411c92510b",
+  "foundation/tests/control-network.tftest.hcl": "6b8189fa85313b2b4cc9f007cb9cdfdc7393b1c0e93813dae6c5108623c9d345",
+  "foundation/tests/evidence.tftest.hcl": "c94b407fff2529f12a499f7b5e3efa76e042325ee2709a5e3a29c74d4a7c9cc5",
+  "foundation/tests/foundation.tftest.hcl": "0fed9d753b5d81d7f5ad21f1d6e50055636eccdad40586fa49c6457d9e469b10",
+  "foundation/tests/identity.tftest.hcl": "043a45c3a1fe4932e7b5963ffa4814cc73652d1efa67e7746fd4d42c66fa3add",
+  "foundation/tests/services.tftest.hcl": "577d9f696e28c1d6955bc029d41498e7f3162141b17008526221d789fd257721",
+  "run/tests/run-compute.tftest.hcl": "e7780e84d0fc8851a40dd9e03669eb559276e52357fdd63ff33f3d10d2bb0838",
+  "run/tests/run-network.tftest.hcl": "c30fd0a4b809666d2fb39236101a1214723849d5c9dbcea36271bdbc69948f09",
+  "run/tests/run.tftest.hcl": "b2a1ec91fdd36c7cfa5120cdceb3f4e67a5f42df8f9cbe0fae36fe38f60d487b"
+}
