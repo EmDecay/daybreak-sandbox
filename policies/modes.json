@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "roles": {
+    "analyst": ["request", "authorize-own-autonomy", "decide-own-action", "stop-own"],
+    "reviewer": ["release-artifact-to-recipient"],
+    "security": ["stop-any", "freeze", "reopen", "reconcile"],
+    "watchdog": ["stop-on-fault"],
+    "platform": ["provision-isolated"],
+    "auditor": ["read-redacted"]
+  },
+  "common": [
+    "internal-analyst", "federation", "managed", "encrypted", "patched",
+    "endpoint-protection", "effective-membership", "scope-approval", "incident-contact",
+    "monitoring", "retention-approval", "restricted-review", "release-signoff"
+  ],
+  "red": [
+    "business-verified", "blue-approval", "addendum", "red-approval", "compliance",
+    "misuse-investigation", "access-reviews", "incident-reporting", "strong-auth"
+  ],
+  "isolated": [
+    "independent-isolation", "broker", "reviewer", "telemetry", "watchdog",
+    "evidence-writer", "image-approval", "host-enrollment", "boundary-checks"
+  ],
+  "remote": [
+    "organization-owned", "owner-consent", "isolated-tenant", "destination-policy",
+    "downstream-policy", "remote-audit", "commit-ordering", "cancellation", "deletion"
+  ],
+  "H": {
+    "enabled": false,
+    "required": [
+      "workspace-plugin", "personal-github", "app-permissions", "repository-consent",
+      "cloud-configuration", "scan-option", "protected-audience", "manual-publication",
+      "provider-visibility", "freeze-enforcement", "cancellation", "cleanup-assurance"
+    ]
+  },
+  "S": {
+    "enabled": false,
+    "required": [
+      "workspace-role", "signed-in-model", "headless-login", "managed-profile",
+      "transport-only", "restricted-ssh", "session-isolation", "supervision", "preflight"
+    ]
+  },
+  "A": {
+    "enabled": false,
+    "required": [
+      "autonomy-permitted", "non-default-project", "project-membership", "project-red",
+      "model-access", "standard-retention", "broker-wif", "issuer-audience",
+      "source-ip", "responder", "provider-stop"
+    ],
+    "programs": {
+      "daybreak_red": ["gpt-6.2-cyber", "gpt-6-cyber", "gpt-5.6-cyber"],
+      "daybreak_blue": [
+        "gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol",
+        "gpt-6.1-terra", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna",
+        "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"
+      ]
+    }
+  }
+}

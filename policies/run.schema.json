@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Daybreak immutable scope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version", "mode", "run", "attempt", "operator", "organization", "authorization",
+    "start", "expires", "policy", "account", "target", "exclusions", "data",
+    "actions", "tools", "evidence", "limits", "stop", "disclosure", "remediation"
+  ],
+  "properties": {
+    "version": {"const": 1},
+    "mode": {"enum": ["H", "S", "A"]},
+    "run": {"$ref": "#/$defs/uuid"},
+    "attempt": {"$ref": "#/$defs/uuid"},
+    "operator": {"$ref": "#/$defs/ref"},
+    "organization": {"$ref": "#/$defs/ref"},
+    "authorization": {"$ref": "#/$defs/ref"},
+    "start": {"$ref": "#/$defs/time"},
+    "expires": {"$ref": "#/$defs/time"},
+    "policy": {"$ref": "#/$defs/digest"},
+    "image": {"$ref": "#/$defs/digest"},
+    "account": {"$ref": "#/$defs/ref"},
+    "target": {"$ref": "#/$defs/ref"},
+    "exclusions": {"$ref": "#/$defs/list"},
+    "data": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"enum": ["synthetic", "internal-code", "sanitized-nonproduction"]}},
+    "actions": {"$ref": "#/$defs/list"},
+    "tools": {"$ref": "#/$defs/list"},
+    "evidence": {"$ref": "#/$defs/list"},
+    "stop": {"$ref": "#/$defs/list"},
+    "disclosure": {"$ref": "#/$defs/ref"},
+    "remediation": {"$ref": "#/$defs/ref"},
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["seconds", "requests", "turns", "parallel", "tokens", "bytes", "costMicros"],
+      "properties": {
+        "seconds": {"$ref": "#/$defs/limit"},
+        "requests": {"$ref": "#/$defs/limit"},
+        "turns": {"$ref": "#/$defs/limit"},
+        "parallel": {"$ref": "#/$defs/limit"},
+        "tokens": {"$ref": "#/$defs/limit"},
+        "bytes": {"$ref": "#/$defs/limit"},
+        "costMicros": {"$ref": "#/$defs/limit"}
+      }
+    },
+    "workspace": {"$ref": "#/$defs/ref"},
+    "model": {"$ref": "#/$defs/ref"},
+    "project": {"$ref": "#/$defs/ref"},
+    "program": {"enum": ["daybreak_red", "daybreak_blue"]},
+    "remote": {"$ref": "#/$defs/ref"},
+    "scan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "paths", "revision", "reviewers", "recipients", "restricted"],
+      "properties": {
+        "type": {"enum": ["once", "continuous", "scheduled", "history", "pull-request"]},
+        "paths": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string", "pattern": "^(?:[a-zA-Z0-9_][a-zA-Z0-9._-]*/)*[a-zA-Z0-9_][a-zA-Z0-9._-]*/?$|^\\.$"}},
+        "revision": {"$ref": "#/$defs/ref"},
+        "reviewers": {"$ref": "#/$defs/list"},
+        "recipients": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/ref"}},
+        "restricted": {"type": "boolean"}
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {"mode": {"const": "H"}, "project": false, "program": false, "model": false, "image": false, "remote": false, "actions": {"const": ["scan"]}, "tools": {"const": ["hosted"]}},
+      "required": ["workspace", "scan"]
+    },
+    {
+      "properties": {"mode": {"const": "S"}, "project": false, "program": false, "scan": false},
+      "required": ["workspace", "model", "image"]
+    },
+    {
+      "properties": {"mode": {"const": "A"}, "workspace": false, "scan": false},
+      "required": ["project", "program", "model", "image"]
+    }
+  ],
+  "$defs": {
+    "ref": {"type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$", "not": {"pattern": "[\\r\\n]"}},
+    "list": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "time": {"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "maxLength": 20},
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64},
+    "uuid": {"type": "string", "format": "uuid", "pattern": "^[a-f0-9-]{36}$", "maxLength": 36}
+  }
+}

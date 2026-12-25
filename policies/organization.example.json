@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "organization": "<organization-reference>",
+  "H": {
+    "workspace": "<workspace-id>",
+    "repository": "<approved-private-repository-id>",
+    "grant": "<hosted-grant-reference>",
+    "owner": "<workspace-owner-reference>",
+    "expires": "<UTC-expiry>"
+  },
+  "S": {
+    "workspace": "<workspace-id>",
+    "model": "<approved-signed-in-model>",
+    "grant": "<workspace-red-grant-reference>",
+    "owner": "<workspace-owner-reference>",
+    "expires": "<UTC-expiry>"
+  },
+  "A": {
+    "project": "<dedicated-api-project-id>",
+    "model": "<approved-api-model>",
+    "program": "<approved-access-program>",
+    "grant": "<project-red-grant-reference>",
+    "owner": "<api-owner-reference>",
+    "expires": "<UTC-expiry>"
+  }
+}
