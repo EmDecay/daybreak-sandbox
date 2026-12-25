@@ -1,0 +1,41 @@
+# Local development and credentials
+.DS_Store
+.idea/
+.vscode/
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OpenTofu and Terraform (keep .terraform.lock.hcl under version control)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+*.tfplan.json
+*.plan
+*.backend.hcl
+backend.hcl
+.terraformrc
+terraform.rc
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+crash.log
+crash.*.log
+
+# Local lab output, separate from services/evidence/
+*.log
+/artifacts/
+/evidence/
+/runs/
+/coverage/
+/build/
+/dist/
