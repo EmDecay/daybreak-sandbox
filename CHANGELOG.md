@@ -5,10 +5,16 @@ under **Unreleased** describe work awaiting a release.
 
 ## Unreleased
 
+No changes yet.
+
+## [v0.1.0](https://github.com/EmDecay/daybreak-sandbox/releases/tag/v0.1.0) — 2026-12-24
+
+Initial release of Daybreak Sandbox. All three workflows ship disabled.
+
 ### Added
 
 - A containment reference for hosted repository scans, supervised Codex
-  investigations and bounded autonomous runs. All workflows default to disabled.
+  investigations and bounded autonomous runs.
 - Local Python examples for grant checks, human approvals, lease expiry,
   emergency stops, quarantine and cleanup.
 - OpenTofu definitions for AWS state storage, shared controls and disposable
