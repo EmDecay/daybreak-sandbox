@@ -1,5 +1,7 @@
 # Daybreak Sandbox
 
+[**Documentation index**](docs/README.md) · [Quick start](#try-a-containment-check) · [Setup and credentials](docs/setup.md) · [Operator runbook](docs/runbook.md)
+
 An open source reference architecture for security and platform teams
 evaluating OpenAI Daybreak for authorized internal work. It combines
 executable Python policy examples with OpenTofu designs for disposable AWS
@@ -9,6 +11,22 @@ environments.
 stop and cleanup decisions locally without an AWS account, API key or
 Daybreak grant. Live use requires your own [integrations](docs/architecture.md#implementation-boundaries)
 and a separate [release decision](docs/evidence-and-release.md) for each workflow.
+
+## Getting started
+
+**Just exploring?** [Run the local example below](#try-a-containment-check).
+You can skip organization setup and AWS entirely.
+
+**Setting up the lab for your team?** Start with the
+[documentation index](docs/README.md) or follow these guides in order.
+
+| Step | Guides | What to do |
+|---|---|---|
+| 1. Choose a workflow | [Architecture](docs/architecture.md) · [Access and scope](docs/access-and-scope.md) | Identify where the work runs, which approvals you need and who can stop it. |
+| 2. Configure your organization | [Setup and credentials](docs/setup.md) · [Adoption guide](docs/adoption.md) | Copy the templates outside the checkout, replace the placeholders and validate your profile. |
+| 3. Prepare the environment | [Hosted scans](docs/hosted-scans.md) · [AWS bootstrap and recovery](docs/bootstrap-and-recovery.md) | Follow the hosted guide for repository scans. Use the AWS guide only for supervised or autonomous runs. |
+| 4. Verify the controls | [Testing guide](docs/testing.md) · [Operator runbook](docs/runbook.md) | Run the synthetic checks, then review the authorized pilot, shutdown and cleanup procedures. |
+| 5. Decide whether to go live | [Adopter checklist](docs/adopter-checklist.md) · [Evidence and release](docs/evidence-and-release.md) | Record evidence privately and approve each workflow separately. |
 
 ## Try a containment check
 
@@ -42,21 +60,11 @@ The infrastructure tests use OpenTofu 1.13.x and run plans without applying them
 For supervised and autonomous work, every sensitive action requires a fresh
 human decision. A run grant alone cannot authorize it.
 
-## Adopt the design
-
-1. **Review the [trust boundaries](docs/architecture.md).** The supervised
-   workflow draws on [OpenAI’s reference architecture](https://cdn.openai.com/pdf/49112a33-7dc9-4fa7-89ea-095a57552ed2/supervised-investigations-with-daybreak-red-a-reference-architecture.pdf).
-   This project supplies closed infrastructure definitions and local examples.
-   Your team builds the production images and connects the live services.
-2. **Follow the [setup guide](docs/setup.md).** Copy the templates outside
-   the checkout, fill in the selected mode and validate its fields. Keep
-   credentials, private configuration, state and evidence out of Git.
-3. **Complete the [adopter checklist](docs/adopter-checklist.md) privately.**
-   Use the [coverage map](tests/coverage.csv) to identify which controls
-   still need evidence from your environment.
-
-See the [documentation index](docs/README.md) for access, recovery,
-incident response and testing procedures.
+The supervised workflow draws on [OpenAI’s reference architecture](https://cdn.openai.com/pdf/49112a33-7dc9-4fa7-89ea-095a57552ed2/supervised-investigations-with-daybreak-red-a-reference-architecture.pdf).
+Your team supplies production images and live services. Use the
+[coverage map](tests/coverage.csv) to identify which controls still need
+evidence from your environment. Keep credentials, private configuration,
+state and evidence out of Git.
 
 ## Feedback and contributions
 
