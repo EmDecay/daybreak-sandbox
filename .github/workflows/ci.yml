@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # The main branch ruleset requires this exact check name.
+    name: Offline validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.14.0'
+          checksum: 5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9
+          enable-cache: false
+
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: '1.13.13'
+          checksums: fd5382d25a14f19fd03c6190407bd1e940492b81cbf72c00a6d0743a0eba7068
+          tofu_wrapper: false
+
+      - name: Run synthetic Python tests and OpenTofu plans
+        run: |
+          env -i PATH="$PATH" HOME="$(mktemp -d)" UV_PYTHON=3.13 \
+            AWS_EC2_METADATA_DISABLED=true \
+            uv run --no-cache --locked python -m tests.routine
