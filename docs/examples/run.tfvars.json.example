@@ -1,0 +1,17 @@
+{
+  "account_id": "<authorized-account-id>",
+  "region": "<authorized-region>",
+  "foundation": null,
+  "verified_foundation_sha256": "<independent-verifier-output>",
+  "run_id": "<run-uuid>",
+  "attempt_id": "<fresh-attempt-uuid>",
+  "owner_ref": "<operator-reference>",
+  "mode": "<S-or-A>",
+  "target_profile": "<approved-target-profile>",
+  "policy_digest": "<scope-policy-digest>",
+  "worker_image_digest": "<scope-image-digest>",
+  "expires": "<UTC-expiry>",
+  "zone": "<approved-zone>",
+  "leased_cidr": "<reserved-private-subnet>",
+  "compute": {"instance_type": "<approved-instance-type>", "root_gib": null}
+}

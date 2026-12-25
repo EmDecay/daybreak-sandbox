@@ -1,0 +1,6 @@
+{
+  "account_id": "<dedicated-12-digit-account-id>",
+  "region": "<approved-aws-region>",
+  "initial_principal_arn": "arn:aws:iam::<dedicated-12-digit-account-id>:role/<trusted-state-session-issuer>",
+  "backend_namespace": "<unique-state-prefix>"
+}

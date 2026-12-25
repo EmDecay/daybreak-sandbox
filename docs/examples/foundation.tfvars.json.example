@@ -1,0 +1,36 @@
+{
+  "account_id": "<dedicated-12-digit-account-id>",
+  "region": "<approved-aws-region>",
+  "namespace": "<lab-prefix>",
+  "federation": {
+    "metadata": "<public-saml-metadata-xml>",
+    "groups": {
+      "analyst": "<analyst-group>",
+      "security_stop": "<emergency-group>",
+      "evidence_reader": "<reviewer-group>",
+      "build": "<image-builder-group>",
+      "deploy": "<deployment-group>"
+    }
+  },
+  "zones": ["<approved-zone-one>", "<approved-zone-two>"],
+  "control_cidr": "<private-control-network>",
+  "run_pool_cidr": "<separate-private-attempt-pool>",
+  "limits": {
+    "max_concurrent_runs": 2,
+    "lease_seconds": 15,
+    "run_seconds": null
+  },
+  "retention_days": null,
+  "image_digests": {
+    "controller": "sha256:<controller-digest>",
+    "monitor": "sha256:<monitor-digest>",
+    "broker": "sha256:<broker-digest>",
+    "evidence_writer": "sha256:<evidence-writer-digest>"
+  },
+  "trust_roots": {"host": "<public-host-trust-root-digest>"},
+  "images": {
+    "worker": {"ami_id": "<worker-ami-id>", "digest": "<worker-image-digest>"},
+    "target": {"ami_id": "<target-ami-id>", "digest": "<target-image-digest>"},
+    "gateway": {"ami_id": "<gateway-ami-id>", "digest": "<gateway-image-digest>"}
+  }
+}

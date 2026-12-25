@@ -41,7 +41,7 @@ Verify the allocation against trusted control-plane records and require independ
 
 ## Proposed file and interface boundaries
 
-All paths below are future work. Use ordinary `.tf` files, typed variables, validations, explicit outputs, root-owned provider configuration, tested CLI/provider constraints and reviewed [dependency locks](https://opentofu.org/docs/language/files/dependency-lock/). Pin external module versions separately. Child modules declare provider requirements. Prefer direct resources over one-resource wrappers. Keep application policy in one reviewed scope schema.
+The [reference implementation](../../docs/architecture.md#implementation-boundaries) supplies closed infrastructure definitions and local decision logic. The table describes the target deployment. Adopters supply the operational integrations and live proof. Use ordinary `.tf` files, typed variables, validations, explicit outputs, root-owned provider configuration, tested CLI/provider constraints and reviewed [dependency locks](https://opentofu.org/docs/language/files/dependency-lock/). Pin external module versions separately. Child modules declare provider requirements. Prefer direct resources over one-resource wrappers. Keep application policy in one reviewed scope schema.
 
 | Owner and path | Inputs | Outputs, consumer and lifetime |
 |---|---|---|

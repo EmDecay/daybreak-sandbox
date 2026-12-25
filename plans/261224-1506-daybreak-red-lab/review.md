@@ -1,6 +1,6 @@
 # Containment review · 2026-12-24
 
-Three read-only reviews examined security boundaries, failure handling and load-bearing assumptions. Fifteen distinct concerns survived consolidation, including the shared finding on remote execution after revocation. The operator approved all 15 on 2026-12-24. All 14 high and one medium finding are incorporated in the plan. None were rejected. The original line references preserve the review evidence. Follow the links in the last column for current implementation tasks and the matching numbered test. The [control register](controls.md) names the accountable owner and sources. Execution and live verification remain pending.
+Three read-only reviews examined security boundaries, failure handling and load-bearing assumptions. Fifteen distinct concerns survived consolidation, including the shared finding on remote execution after revocation. The operator approved all 15 on 2026-12-24. All 14 high and one medium finding are incorporated in the plan. None were rejected. The original line references preserve the review evidence. Follow the links in the last column for current implementation tasks and the matching numbered test. The [control register](controls.md) names the accountable owner and sources. The [offline results](plan.md#validation-log) cover selected behaviors. Each organization tracks live verification in its [own checklist](../../docs/adopter-checklist.md).
 
 | ID | Severity and lens | Draft evidence and concrete risk | Applied change | Lab control, phase and acceptance test |
 |---|---|---|---|---|

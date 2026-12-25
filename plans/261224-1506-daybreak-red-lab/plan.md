@@ -1,9 +1,9 @@
 ---
 title: "Daybreak Red containment lab"
-description: "Plan three independently qualified workflows, with disposable AWS environments for two concurrent analysts."
-status: pending
+description: "Deliver the open source containment reference independently of each organization’s deployment and release decisions."
+status: completed
 priority: P1
-effort: "38d"
+effort: ""
 tags: [infra, auth, security]
 blockedBy: []
 blocks: []
@@ -14,63 +14,83 @@ created: 2026-12-24
 
 ## Overview
 
-Plan three independently qualified workflows, with disposable AWS environments for two concurrent analysts. Hosted repository scanning uses provider controls. Supervised investigations use signed-in Codex. Autonomous runs use a dedicated OpenAI API project and an explicit analyst grant. Each sensitive external action needs its own human decision.
-
-**Status.** Planning only. No entitlement, infrastructure or operating control has been verified in a live tenant. The initial 38-day engineering estimate predates the expanded documentation and testing requirements. Reassess it during phase 1. Vendor approvals and procurement are excluded. No Git branch, existing infrastructure code, tests, project documentation or prior plan existed at intake. The [reference index](../../reference-docs/Agent-Containment-Lab-References.md) was the only project source.
-
-## Read in order
-
-1. [Decisions, unsupported assumptions and unresolved gates](decisions.md)
-2. [Control register with sources, owners and tests](controls.md)
-3. [Operating model, egress paths, stop authority and control loss](operating-model.md)
-4. [AWS trade-offs, greenfield networking and OpenTofu contracts](aws-opentofu.md)
-5. [Required documentation, test coverage and release evidence](documentation-and-testing.md)
+Deliver the open source containment reference independently of each organization’s deployment and release decisions.
+Start with the [guide index](../../docs/README.md) and [configuration guide](../../docs/setup.md).
+All three modes ship closed. No organization, installation or live use is approved by this plan.
 
 ## Phases
 
-| # | Phase | Status |
+| # | Repository deliverable | Status |
 |---|---|---|
-| 1 | [Confirm access and define the three release gates](./phase-01-start.md) | Pending |
-| 2 | [Bootstrap the account and independent controls](./phase-02-foundation.md) | Pending |
-| 3 | [Build disposable runs and mode-specific enforcement](./phase-03-run-isolation.md) | Pending |
-| 4 | [Qualify each mode and prove cleanup](./phase-04-qualification.md) | Pending |
+| 1 | [Define portable grants and admission policy](./phase-01-start.md) | Completed |
+| 2 | [Model the foundation and independent controls](./phase-02-foundation.md) | Completed |
+| 3 | [Model isolated runs and enforce local decisions](./phase-03-run-isolation.md) | Completed |
+| 4 | [Verify the reference and publish qualification procedures](./phase-04-qualification.md) | Completed |
 
 ## Dependencies and acceptance
 
-Four phases separate vendor eligibility, durable infrastructure, disposable execution and independent acceptance. The register and architecture are separate references so phases share one set of controls. No cross-plan dependencies. Reachability, unknown capabilities and authority must be settled before the affected mode opens.
+The phases build on one another in order. There are no cross-plan dependencies.
+Repository completion requires checked portable artifacts, usable guides,
+closed defaults, reproducible synthetic tests and explicit integration boundaries.
+See the [validation log](#validation-log)
+and [documentation and test requirements](documentation-and-testing.md).
 
-- Verify the workspace, project, identity and authorization paths independently, including denial cases.
-- Build from an empty dedicated account. Prove concurrent isolation, repeatable infrastructure and independent shutdown under fault.
-- Require synthetic evidence for all applicable controls including external actions, provider limitations and cross-run cleanup. Quarantine unverified outcomes.
+Each organization copies the [adopter checklist](../../docs/adopter-checklist.md)
+privately and qualifies H, S and A separately. Deployment, entitlements, real
+adapters, provider settings, fault drills and human sign-off belong there.
+An H-only adopter can omit AWS. Adding S or A requires foundation evidence
+and a new mode decision without changing H approval. Missing proof keeps the
+affected path closed. Each sensitive external action still requires a human.
 
-## Documentation and tests
+## Design and installation references
 
-During implementation, use `ak-docs init` in phase 1 and `ak-docs update` before each phase closes. Run `ak-test create` as each testable surface lands and `ak-test update` when accepted contracts change. Follow the [guide checklist](documentation-and-testing.md#documentation-for-each-audience) and [test matrix](documentation-and-testing.md#opentofu-coverage). Require proof of usable guides and repeatable tests for completion. Keep routine checks separate from authorized live runs.
+- [Decisions and outstanding deployment gates](decisions.md)
+- [Control register](controls.md) and [coverage map](../../tests/coverage.csv)
+- [Operating model](operating-model.md) and [AWS design](aws-opentofu.md)
+
+**Historical installation estimate.** Estimate 54 engineering days for a first qualified
+installation, up from 38. Allow two extra days for grant mapping and onboarding,
+four for root and module tests and recovery, five for runtime fault coverage
+and operational guides, and five for manual drills, independent walkthroughs
+and reruns. This planning estimate assumes one account, two analysts, one
+supported SAML provider and available service owners. Exclude procurement,
+vendor waiting time, retention observation windows and any redesign if host
+enrollment or provider controls prove infeasible.
+
+The original phase estimates of 7, 14, 20 and 13 days included deployment work.
+They do not estimate remaining repository effort.
 
 ## Red Team Review
 
-**2026-12-24 · All 15 findings incorporated.** The operator accepted 14 high and one medium finding from three reviewers. None were rejected. The [review crosswalk](review.md) links each change to its lab policy, implementation task and [synthetic acceptance test](phase-04-qualification.md#review-acceptance-tests).
-
-The changes cover stop-all during provisioning, delayed writes, independent isolation, restricted workstation and hosted access, and version-level cleanup evidence. Implementation and live verification remain pending.
-
-### Whole-plan consistency sweep
-
-Reread the index and all four phases. Checked all 15 findings across the operating model, AWS binding, controls and tests. Replaced the pending review disposition and reconciled dispatch-only checks, quarantine scope, session limits and purge evidence. No unresolved document contradictions remain. [Deployment prerequisites](decisions.md#unresolved-decisions-and-proof-gates) remain open.
+The operator accepted [all 15 findings](review.md). The [numbered procedures](phase-04-qualification.md#review-acceptance-tests)
+retain the original pass conditions. Live outcomes remain unverified.
 
 ## Validation Log
 
-[Session 1](decisions.md) recorded eight operator decisions on 2026-12-24. They apply to all four phases. The operator subsequently approved all review findings and explicit documentation and test deliverables. The eight scope choices remain unchanged.
+**Session 1.** The [eight decisions](decisions.md) and original review covered
+40 source mappings across the four phases. This was a design review only.
 
-### Verification results
+**Session 2.** The operator requested separate adopter responsibilities and
+explicit configuration guidance. The original 62 mixed tasks were regrouped
+into 19 repository criteria and a private deployment checklist. No live item
+was marked passed. The source fingerprint matched the earlier report.
+An independent offline rerun passed the single denied-grant example, 54 Python
+tests and 46 native plans without tenant credentials. Private setup examples
+were checked in a temporary directory for all three modes and all 31 root inputs.
 
-Standard tier. Checked 40 selected source and contract mappings, ten per phase, against the [control register](controls.md) and phase tasks. These are documentation checks only. No existing code consumers were present. Live controls remain unverified.
-
-- Phase 1 covers V01–03, V06–11 and V14. Phase 2 covers L01, L04, L09–11, L14–15, R02, R05 and R11.
-- Phase 3 covers R03–04, R06–07, R13, V15 and L05–08. Phase 4 covers V16, R09–10, R12, R14–15, L02–03, L12 and L16.
-- All 40 mappings were present, with zero missing or ambiguous references. All 36 supplied sources are linked in the research notes. Each of the 15 review items also maps to a numbered qualification case with a pass condition and evidence to retain.
+**Pre-publication review.** The original tests missed two approval races and
+an expired input that prevented planning teardown. Regression tests now cover
+completion during a pause, expiry through restart and blocking after approval.
+A local destroy-only plan accepted the original expired input while a normal
+plan rejected it. A clean copy of the publication files passed 59 Python tests
+and 46 native plans with Python 3.13 and OpenTofu 1.13.13. The workflow passed
+local linting. These results establish neither hosted CI execution nor live
+deployment readiness. Keep detailed run logs and journals private.
 
 ### Whole-plan consistency sweep
 
-Reread this index and [all four phases](#phases). Checked the eight decisions, phase owners, guide handoffs, native test coverage and separation of routine and live checks. No superseded workflow remains. The [review](review.md) records the original gaps and the planned checks that address them.
+The index and four phase files preserve the dependency order, review anchors
+and coverage references. The [organization checklist](../../docs/adopter-checklist.md)
+keeps all 15 review decisions open and maintains separate release records.
 
 <!-- slug: daybreak-red-lab -->

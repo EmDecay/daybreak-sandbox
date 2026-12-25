@@ -59,6 +59,11 @@ The operator accepted explicit `ak-docs init`, `ak-docs update` and `ak-test cre
 
 ## Unresolved decisions and proof gates
 
+Under the second validation decision, each adopter owns these deployment gates.
+Use the [organization checklist](../../docs/adopter-checklist.md) to record
+actual authority and evidence privately. Their status cannot change the
+repository’s completion count.
+
 | Owner | Required evidence or choice | Consequence if missing |
 |---|---|---|
 | Program owner | Actual Blue and Red approvals, permitted internal autonomy and remote scope, compliance evidence, named incident contact and use restrictions | No affected Red use |
